@@ -287,7 +287,7 @@ int quiksort(double* arr, int start, int stop) {
         for (; i <= j && arr[j] > pivot; j--) {
         }
 
-        if (i = j) {
+        if (i == j) {
             i++;
             j--;
         }
