@@ -269,23 +269,19 @@ void saveGrid(const struct Grid* grid, const char* filename)
 }
 
 
-int quiksort(double* arr, int start, int stop) {
+void quiksort(double* arr, int start, int stop) {
     int i, j;
     double pivot, elem;
 
     if (stop - start <= 1) {
-        return 0;
+        return;
     }
 
     pivot = arr[(start + stop) / 2];
 
     for (i = start, j = stop - 1; i <= j;) {
-
-        for (; i <= j && arr[i] < pivot; i++) {
-        }
-
-        for (; i <= j && arr[j] > pivot; j--) {
-        }
+        for (; i <= j && arr[i] < pivot; i++) {}
+        for (; i <= j && arr[j] > pivot; j--) {}
 
         if (i == j) {
             i++;
@@ -295,10 +291,17 @@ int quiksort(double* arr, int start, int stop) {
             elem = arr[i];
             arr[i] = arr[j];
             arr[j] = elem;
-
             i++;
             j--;
         }
+    }
+
+    if (start < j + 1) {
+        quiksort(arr, start, j + 1);
+    }
+
+    if (i < stop) {
+        quiksort(arr, i, stop);
     }
 }
 
