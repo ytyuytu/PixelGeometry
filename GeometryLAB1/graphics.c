@@ -235,12 +235,12 @@ void saveGrid(const struct Grid* grid, const char* filename)
     FILE* file;
     int x, y;
 
-    file = fopen_s(&file, filename, "w");
+    if (fopen_s(&file, filename, "w") != 0 || file == NULL) {
+    printf("Error opening file\n");
+    return;
+}
 
-    if (file == NULL) {
-        printf("File error\n");
-        return;
-    }
+
 
     fprintf(file, "P2\n");
     fprintf(file, "%d %d\n", GRID_WIDTH, GRID_HEIGHT);
